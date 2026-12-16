@@ -26,6 +26,10 @@ public class Controller {
     public Controller(IRepository repository) {
         this.repository = repository;
     }
+    public Controller(IRepository repository, boolean displayFlag) {
+        this.repository = repository;
+        this.displayFlag = displayFlag;
+    }
 
     public void setDisplayFlag(boolean displayFlag) {
         this.displayFlag = displayFlag;
