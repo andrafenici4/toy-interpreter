@@ -1,17 +1,33 @@
 package interpreter.model.adt;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class MyList<T> implements IList<T> {
-    private final List<T> list = new ArrayList<>();
+    private final List<T> items = new ArrayList<>();
 
-    @Override public void add(T v) { list.add(v); }
-    @Override public T get(int index) { return list.get(index); }
-    @Override public int size() { return list.size(); }
-    @Override public String toString() { return list.toString(); }
     @Override
-    public java.util.List<T> toList() {
-        return java.util.List.copyOf(list);
+    public synchronized void add(T item) {
+        items.add(item);
     }
 
+    @Override
+    public synchronized T get(int index) {
+        return items.get(index);
+    }
+
+    @Override
+    public synchronized int size() {
+        return items.size();
+    }
+
+    @Override
+    public synchronized List<T> toList() {
+        return List.copyOf(items);
+    }
+
+    @Override
+    public synchronized String toString() {
+        return items.toString();
+    }
 }
