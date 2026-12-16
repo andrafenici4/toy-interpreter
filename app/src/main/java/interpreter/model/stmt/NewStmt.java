@@ -7,10 +7,11 @@ import interpreter.model.exp.IExp;
 import interpreter.model.value.IValue;
 import interpreter.model.value.RefValue;
 
-// Rule S11: allocates a new heap location and updates varName to point to it
+import java.util.Optional;
+
 public record NewStmt(String varName, IExp exp) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         var symTable = state.getSymTable();
         if (!symTable.isDefined(varName)) {
             throw new StatementException("new: " + varName + " is not declared");
@@ -19,7 +20,6 @@ public record NewStmt(String varName, IExp exp) implements IStmt {
             throw new StatementException("new: " + varName + " is not a reference");
         }
 
-        // Evaluate expression and verify it matches the reference's inner location type
         IValue value = exp.eval(symTable, state.getHeap());
         if (!value.getType().equals(ref.locationType())) {
             throw new StatementException(
@@ -29,7 +29,7 @@ public record NewStmt(String varName, IExp exp) implements IStmt {
 
         int address = state.getHeap().allocate(value);
         symTable.update(varName, new RefValue(address, ref.locationType()));
-        return state;
+        return Optional.empty();
     }
 
     @Override
