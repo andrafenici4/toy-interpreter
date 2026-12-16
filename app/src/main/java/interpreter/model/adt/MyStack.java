@@ -11,10 +11,11 @@ public class MyStack<T> implements IStack<T> {
     @Override
     public synchronized T pop() throws ADTException {
         if (stack.isEmpty()) {
-            throw new ADTException("stack is empty");
+            throw new ADTException("pop from an empty stack");
         }
         return stack.pop();
     }
+
 
     @Override
     public synchronized void push(T v) {
