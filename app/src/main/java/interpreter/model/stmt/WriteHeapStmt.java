@@ -7,10 +7,11 @@ import interpreter.model.exp.IExp;
 import interpreter.model.value.IValue;
 import interpreter.model.value.RefValue;
 
-// Rule S12: updates the value stored at the heap address referenced by varName
+import java.util.Optional;
+
 public record WriteHeapStmt(String varName, IExp exp) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         var symTable = state.getSymTable();
         if (!symTable.isDefined(varName)) {
             throw new StatementException("wH: " + varName + " is not declared");
@@ -19,7 +20,6 @@ public record WriteHeapStmt(String varName, IExp exp) implements IStmt {
             throw new StatementException("wH: " + varName + " is not a reference");
         }
 
-        // Address must already exist in the heap (prevents writing to null or freed memory)
         var heap = state.getHeap();
         if (!heap.isDefined(ref.address())) {
             throw new StatementException("wH: address " + ref.address() + " is not in the heap");
@@ -33,7 +33,7 @@ public record WriteHeapStmt(String varName, IExp exp) implements IStmt {
         }
 
         heap.update(ref.address(), value);
-        return state;
+        return Optional.empty();
     }
 
     @Override
